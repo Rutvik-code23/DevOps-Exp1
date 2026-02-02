@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Reading Stats{% endblock %}
+
+{% block content %}
+<h1>Your Reading Stats</h1>
+
+<div class="stats-grid">
+  <div class="card">
+    <h3>Total Books</h3>
+    <p class="big-number">{{ total_books }}</p>
+  </div>
+  <div class="card">
+    <h3>Finished</h3>
+    <p class="big-number">{{ finished_count }}</p>
+  </div>
+  <div class="card">
+    <h3>Total Pages Read</h3>
+    <p class="big-number">{{ total_pages }}</p>
+  </div>
+  <div class="card">
+    <h3>Average Rating</h3>
+    <p class="big-number">{{ avg_rating }}</p>
+  </div>
+</div>
+
+<h2>Books by Status</h2>
+<ul class="status-list">
+  <li>Want to Read: <strong>{{ by_status['want-to-read'] }}</strong></li>
+  <li>Currently Reading: <strong>{{ by_status['reading'] }}</strong></li>
+  <li>Finished: <strong>{{ by_status['finished'] }}</strong></li>
+</ul>
+
+{% endblock %}

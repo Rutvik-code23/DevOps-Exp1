@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}All Books{% endblock %}
+
+{% block content %}
+<h1>All Books</h1>
+
+<div class="filters">
+  <a href="{{ url_for('list_books') }}" class="{% if status_filter == 'all' %}active{% endif %}">All</a>
+  <a href="{{ url_for('list_books', status='want-to-read') }}" class="{% if status_filter == 'want-to-read' %}active{% endif %}">Want to Read</a>
+  <a href="{{ url_for('list_books', status='reading') }}" class="{% if status_filter == 'reading' %}active{% endif %}">Reading</a>
+  <a href="{{ url_for('list_books', status='finished') }}" class="{% if status_filter == 'finished' %}active{% endif %}">Finished</a>
+</div>
+
+{% if books %}
+  <div class="book-grid">
+    {% for book in books %}
+      <a href="{{ url_for('book_detail', book_id=book['id']) }}" class="book-card">
+        <h3>{{ book['title'] }}</h3>
+        <p class="author">{{ book['author'] }}</p>
+        {% if book['year'] %}<p>{{ book['year'] }}</p>{% endif %}
+        <span class="status status-{{ book['status'] }}">{{ book['status']|replace('-',' ') }}</span>
+        {% if book['rating'] %}<div>★ {{ book['rating'] }}</div>{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No books match this filter yet.</p>
+{% endif %}
+
+{% endblock %}

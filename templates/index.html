@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1>Welcome to Your Reading Library</h1>
+
+<div class="stats-grid">
+  <div class="card">
+    <h3>Total Books</h3>
+    <p class="big-number">{{ stats['total'] }}</p>
+  </div>
+  <div class="card">
+    <h3>Finished</h3>
+    <p class="big-number">{{ stats['finished'] }}</p>
+  </div>
+  <div class="card">
+    <h3>Reading Now</h3>
+    <p class="big-number">{{ stats['reading'] }}</p>
+  </div>
+  <div class="card">
+    <h3>Want to Read</h3>
+    <p class="big-number">{{ stats['want'] }}</p>
+  </div>
+</div>
+
+<h2>Recently Added</h2>
+
+{% if recent %}
+  <div class="book-grid">
+    {% for book in recent %}
+      <a href="{{ url_for('book_detail', book_id=book['id']) }}" class="book-card">
+        <h3>{{ book['title'] }}</h3>
+        <p class="author">{{ book['author'] }}</p>
+        <span class="status status-{{ book['status'] }}">{{ book['status']|replace('-',' ') }}</span>
+        {% if book['rating'] %}
+          <div>★ {{ book['rating'] }}</div>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No books yet. <a href="{{ url_for('add_book') }}">Add your first book!</a></p>
+{% endif %}
+
+{% endblock %}
